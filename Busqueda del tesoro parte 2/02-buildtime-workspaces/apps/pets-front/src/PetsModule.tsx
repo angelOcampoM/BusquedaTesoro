@@ -32,7 +32,7 @@ export function PetsModule() {
   const adopted = pets.filter((p) => p.status === 'adopted').length;
 
   const handleCreate = (draft: PetDraft) => { petsStore.create(draft); setCreating(false); };
-  const handleUpdate = (draft: PetDraft) => { if (editing) petsStore.update(editing.id, draft); setEditing(null); };
+  const handleUpdate = (draft: PetDraft) => { if (editing) { petsStore.update(editing.id, draft); setEditing(null); } };
   const handleDelete = (p: Pet) => { if (confirm(`¿Eliminar a "${p.name}"?`)) petsStore.remove(p.id); };
 
   return (
